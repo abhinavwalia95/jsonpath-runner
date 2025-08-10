@@ -1,0 +1,52 @@
+{
+    "Comment": "Example data processing workflow",
+    "StartAt": "ValidateInput",
+    "States": {
+        "ValidateInput": {
+            "Type": "Task",
+            "Resource": "./handlers/validate.py",
+            "ResultPath": "$.validation",
+            "Next": "CheckValidation"
+        },
+        "CheckValidation": {
+            "Type": "Choice",
+            "Choices": [
+                {
+                    "Variable": "$.validation.valid",
+                    "BooleanEquals": true,
+                    "Next": "ProcessData"
+                }
+            ],
+            "Default": "ValidationFailed"
+        },
+        "ProcessData": {
+            "Type": "Task",
+            "Resource": "./handlers/process.py",
+            "InputPath": "$.data",
+            "ResultPath": "$.processed",
+            "Next": "WaitForCompletion"
+        },
+        "WaitForCompletion": {
+            "Type": "Wait",
+            "Seconds": 2,
+            "Next": "FinalizeResult"
+        },
+        "FinalizeResult": {
+            "Type": "Pass",
+            "ResultPath": "$.status",
+            "Result": {
+                "completed": true,
+                "timestamp": "2023-01-01T00:00:00Z"
+            },
+            "Next": "Success"
+        },
+        "Success": {
+            "Type": "Succeed"
+        },
+        "ValidationFailed": {
+            "Type": "Fail",
+            "Error": "ValidationError",
+            "Cause": "Input validation failed"
+        }
+    }
+}

@@ -1,0 +1,66 @@
+title: JSONPath Runner
+description: A Python library for running JSONPath-based workflows compatible with AWS Step Functions
+theme: jekyll-theme-cayman
+
+# GitHub Pages settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# Navigation
+nav:
+  - title: Getting Started
+    children:
+      - title: Installation
+        url: /getting-started/installation
+      - title: Quick Start
+        url: /getting-started/quickstart
+      - title: Basic Concepts
+        url: /getting-started/concepts
+
+  - title: State Types
+    children:
+      - title: Task State
+        url: /states/task
+      - title: Choice State
+        url: /states/choice
+      - title: Wait State
+        url: /states/wait
+      - title: Pass State
+        url: /states/pass
+      - title: Succeed State
+        url: /states/succeed
+      - title: Fail State
+        url: /states/fail
+
+  - title: Developer Guide
+    children:
+      - title: Input/Output Processing
+        url: /guide/input-output
+      - title: Error Handling
+        url: /guide/error-handling
+      - title: Activity Logging
+        url: /guide/logging
+      - title: Path Expressions
+        url: /guide/paths
+
+  - title: Examples
+    children:
+      - title: Data Processing
+        url: /examples/data-processing
+      - title: Input Validation
+        url: /examples/input-validation
+      - title: Conditional Logic
+        url: /examples/conditional-logic
+
+# Footer links
+footer_links:
+  - title: GitHub
+    url: https://github.com/abhinavwalia95/jsonpath-runner
+  - title: PyPI
+    url: https://pypi.org/project/jsonpath-runner/
+
+# Additional settings
+show_downloads: true
+google_analytics: # Optional

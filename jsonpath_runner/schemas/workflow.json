@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["StartAt", "States"],
+  "properties": {
+    "Comment": {
+      "type": "string",
+      "description": "Human-readable description of the state machine"
+    },
+    "StartAt": {
+      "type": "string",
+      "description": "Name of the state to start execution at"
+    },
+    "States": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/State"
+      }
+    },
+    "Version": {
+      "type": "string",
+      "description": "Version of the state machine definition"
+    },
+    "TimeoutSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maximum execution time in seconds"
+    }
+  },
+  "definitions": {
+    "State": {
+      "type": "object",
+      "required": ["Type"],
+      "properties": {
+        "Type": {
+          "type": "string",
+          "enum": ["Task", "Choice", "Wait", "Succeed", "Fail", "Pass"]
+        },
+        "Comment": {
+          "type": "string"
+        },
+        "InputPath": {
+          "type": "string"
+        },
+        "OutputPath": {
+          "type": "string"
+        },
+        "ResultPath": {
+          "type": "string"
+        },
+        "Next": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "Type": { "const": "Task" } }
+          },
+          "then": {
+            "required": ["Resource"],
+            "properties": {
+              "Resource": {
+                "type": "string"
+              },
+              "TimeoutSeconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "Retry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["ErrorEquals"],
+                  "properties": {
+                    "ErrorEquals": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "IntervalSeconds": {
+                      "type": "number",
+                      "minimum": 0,
+                      "default": 1
+                    },
+                    "MaxAttempts": {
+                      "type": "number",
+                      "minimum": 0,
+                      "default": 3
+                    },
+                    "BackoffRate": {
+                      "type": "number",
+                      "minimum": 1,
+                      "default": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "Type": { "const": "Choice" } }
+          },
+          "then": {
+            "required": ["Choices"],
+            "properties": {
+              "Choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["Next"],
+                  "properties": {
+                    "Next": {
+                      "type": "string"
+                    },
+                    "Variable": {
+                      "type": "string"
+                    },
+                    "StringEquals": {
+                      "type": "string"
+                    },
+                    "StringNotEquals": {
+                      "type": "string"
+                    },
+                    "NumericEquals": {
+                      "type": "number"
+                    },
+                    "NumericNotEquals": {
+                      "type": "number"
+                    },
+                    "NumericGreaterThan": {
+                      "type": "number"
+                    },
+                    "NumericGreaterThanEquals": {
+                      "type": "number"
+                    },
+                    "NumericLessThan": {
+                      "type": "number"
+                    },
+                    "NumericLessThanEquals": {
+                      "type": "number"
+                    },
+                    "BooleanEquals": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "Default": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "Type": { "const": "Wait" } }
+          },
+          "then": {
+            "properties": {
+              "Seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "SecondsPath": {
+                "type": "string"
+              },
+              "Timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "TimestampPath": {
+                "type": "string"
+              }
+            },
+            "oneOf": [
+              { "required": ["Seconds"] },
+              { "required": ["SecondsPath"] },
+              { "required": ["Timestamp"] },
+              { "required": ["TimestampPath"] }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
